@@ -119,6 +119,10 @@ categories, semantic version bumping, and autolabeler rules out of the box:
 - **`presets:conventional-commits`** (or `preset:conventional-commits`): Standard [Conventional Commits](https://www.conventionalcommits.org) specification mapping types (`feat`, `fix`, `docs`, `perf`, `refactor`, `breaking change`, etc.).
 - **`presets:hybrid`** (or `preset:hybrid`): Unified preset recognizing both Conventional Commits and Gitmojis simultaneously.
 
+All built-in presets enable `sync-labels`. Autolabeler removes labels managed by
+the preset when they no longer match. To opt out when extending a preset, set
+`sync-labels: false` in your repository configuration.
+
 To use a preset directly:
 
 ```yaml

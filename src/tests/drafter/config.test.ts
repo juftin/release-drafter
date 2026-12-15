@@ -1,7 +1,9 @@
 import * as core from '@actions/core'
 import nock from 'nock'
 import { describe, expect, it, vi } from 'vitest'
+import { getConfig as getAutolabelerConfig } from '#gh-actions/autolabeler/get-config.ts'
 import { composeConfigGet } from '#gh-actions/common/config/index.ts'
+import { BUILTIN_PRESETS } from '#gh-actions/common/config/presets.generated.ts'
 
 const mocks = vi.hoisted(() => ({
   existsSync: vi.fn(),
@@ -31,6 +33,16 @@ const getContentEndpoint = (params: {
 }
 
 describe('get config file', () => {
+  it.each(BUILTIN_PRESETS)(
+    'enables Autolabeler label syncing when using the %s preset directly',
+    async (preset) => {
+      vi.stubEnv('GITHUB_REPOSITORY', 'octocat/hello-world')
+      const config = await getAutolabelerConfig(`presets:${preset}`, 'test')
+
+      expect(config['sync-labels']).toBe(true)
+    },
+  )
+
   describe('with no _extends', () => {
     it('should return config content using the github: scheme', async () => {
       vi.stubEnv('GITHUB_TOKEN', 'test')
